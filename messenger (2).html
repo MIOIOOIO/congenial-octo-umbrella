@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Hiru & Sasanjana 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+:root{
+  --bg:#0a0a0a;
+  --nav:#111;
+  --surface:#1c1c1e;
+  --surface2:#2c2c2e;
+  --border:#3a3a3c;
+  --text:#f2f2f7;
+  --text2:#aeaeb2;
+  --text3:#636366;
+  --accent:#0a84ff;
+  --bme:#0a84ff;
+  --bthem:#2c2c2e;
+  --online:#34c759;
+  --rose:#ff375f;
+  --gold:#ffd60a;
+}
+html,body{height:100%;overflow:hidden;}
+body{
+  font-family:'Inter',-apple-system,'Helvetica Neue',sans-serif;
+  background:var(--bg);color:var(--text);
+  display:flex;flex-direction:column;
+  max-width:430px;margin:0 auto;position:relative;
+}
+
+/* ── TOP NAV ── */
+.top-nav{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px 10px;
+  border-bottom:1px solid var(--border);
+  background:var(--nav);
+  flex-shrink:0;z-index:50;
+}
+.av-wrap{position:relative;flex-shrink:0;}
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;border:2px solid var(--bg);
+}
+.online-dot{position:absolute;bottom:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--online);border:2px solid var(--nav);}
+.name-block{flex:1;}
+.uname{font-size:15px;font-weight:700;letter-spacing:-.3px;}
+.status{font-size:11.5px;color:var(--text2);margin-top:1px;}
+.nav-actions{display:flex;gap:2px;}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:none;border:none;cursor:pointer;color:var(--text);font-size:19px;display:flex;align-items:center;justify-content:center;}
+.icon-btn:active{background:rgba(255,255,255,.08);}
+
+/* ── WHO PILL ── */
+.who-pill{
+  display:flex;background:var(--surface2);
+  border-radius:22px;padding:3px;margin:8px 14px 0;
+  flex-shrink:0;border:1px solid var(--border);
+}
+.who-opt{
+  flex:1;padding:7px 6px;border-radius:18px;border:none;
+  background:none;color:var(--text2);font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.who-opt.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(10,132,255,.35);}
+
+/* ── CHAT ── */
+.chat-outer{position:relative;flex:1;overflow:hidden;min-height:0;margin-top:8px;}
+.chat-area{
+  height:100%;overflow-y:auto;padding:4px 12px 8px;
+  display:flex;flex-direction:column;gap:3px;
+  scroll-behavior:smooth;
+}
+.chat-area::-webkit-scrollbar{width:3px;}
+.chat-area::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+.date-sep{text-align:center;font-size:11px;color:var(--text3);font-weight:600;padding:8px 0 4px;letter-spacing:.3px;}
+
+.empty-chat{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;opacity:.45;padding:20px;
+  position:absolute;inset:0;
+}
+.empty-chat .ec-emoji{font-size:44px;}
+.empty-chat p{font-size:13.5px;color:var(--text2);text-align:center;line-height:1.5;}
+
+/* MESSAGES */
+.msg-row{display:flex;align-items:flex-end;gap:5px;max-width:100%;animation:msgIn .22s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px) scale(.97);}to{opacity:1;transform:none;}}
+.msg-row.me{flex-direction:row-reverse;}
+.msg-av{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;margin-bottom:1px;}
+.msg-av.hidden{visibility:hidden;}
+.bubble-wrap{display:flex;flex-direction:column;max-width:72%;gap:1px;}
+.msg-row.me .bubble-wrap{align-items:flex-end;}
+.msg-row.them .bubble-wrap{align-items:flex-start;}
+.bubble{padding:9px 14px;border-radius:20px;font-size:14.5px;line-height:1.45;word-break:break-word;cursor:pointer;display:inline-block;transition:filter .1s;}
+.bubble:active{filter:brightness(.85);}
+.msg-row.me .bubble{background:var(--bme);color:#fff;border-bottom-right-radius:5px;}
+.msg-row.them .bubble{background:var(--bthem);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:5px;}
+.bubble.emoji-only{background:none!important;font-size:34px;padding:3px 1px;line-height:1.2;border:none!important;}
+.voice-bubble{display:flex;align-items:center;gap:8px;padding:10px 14px;min-width:160px;}
+.play-btn{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0;}
+.waveform{flex:1;height:22px;display:flex;align-items:center;gap:2px;}
+.wave-bar{width:3px;border-radius:3px;background:rgba(255,255,255,.55);animation:wavePulse 1.2s ease-in-out infinite;}
+@keyframes wavePulse{0%,100%{opacity:.35;}50%{opacity:1;}}
+.voice-dur{font-size:11.5px;color:rgba(255,255,255,.7);font-weight:600;}
+.img-bubble{width:190px;height:190px;border-radius:18px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:48px;cursor:pointer;border:1px solid var(--border);}
+.time-label{font-size:10px;color:var(--text3);padding:0 4px;margin-top:2px;}
+.reaction-bar{display:flex;gap:3px;margin-top:2px;padding:0 2px;}
+.reaction{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:2px 7px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:3px;}
+.r-count{font-size:11px;color:var(--text2);font-weight:600;}
+.seen-indicator{display:flex;justify-content:flex-end;padding:0 2px 4px;gap:4px;align-items:center;font-size:10.5px;color:var(--text3);}
+.seen-av{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);display:flex;align-items:center;justify-content:center;font-size:7px;}
+.typing-row{display:flex;align-items:center;gap:7px;padding:4px 0;animation:msgIn .22s ease both;}
+.typing-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);display:flex;align-items:center;justify-content:center;font-size:12px;}
+.typing-bubble{background:var(--bthem);border:1px solid var(--border);border-radius:20px;border-bottom-left-radius:5px;padding:11px 14px;display:flex;gap:4px;align-items:center;}
+.typing-dot{width:6px;height:6px;border-radius:50%;background:var(--text3);animation:td 1.4s infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.5;}30%{transform:translateY(-5px);opacity:1;}}
+.scroll-btn{position:absolute;bottom:8px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;z-index:20;transition:opacity .2s;opacity:0;pointer-events:none;}
+.scroll-btn.show{opacity:1;pointer-events:all;}
+
+/* TASK BUBBLE — shown in chat */
+.task-bubble-msg{
+  background:linear-gradient(135deg,rgba(255,55,95,.12),rgba(255,55,95,.06));
+  border:1.5px solid rgba(255,55,95,.3);
+  border-radius:18px;padding:12px 14px;min-width:200px;max-width:260px;
+}
+.task-bubble-msg.me{border-bottom-right-radius:5px;}
+.task-bubble-msg.them{border-bottom-left-radius:5px;}
+.tbm-head{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--rose);text-transform:uppercase;letter-spacing:.5px;}
+.tbm-item{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.tbm-item:last-child{border-bottom:none;}
+.tbm-check{width:17px;height:17px;border-radius:50%;border:2px solid var(--rose);flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.tbm-check.done{background:var(--rose);border-color:var(--rose);}
+.tbm-check.done::after{content:'✓';color:#fff;font-size:9px;font-weight:700;}
+.tbm-text{flex:1;font-size:12.5px;font-weight:500;transition:all .2s;color:var(--text);}
+.tbm-text.done{text-decoration:line-through;color:var(--text3);}
+.tbm-footer{margin-top:8px;font-size:10.5px;color:var(--text3);text-align:right;}
+
+/* ── BOTTOM BAR ── */
+.bottom-bar{
+  display:flex;align-items:flex-end;gap:7px;
+  padding:8px 12px 12px;
+  border-top:1px solid var(--border);
+  background:var(--nav);
+  flex-shrink:0;
+}
+.input-wrap{
+  flex:1;display:flex;align-items:center;gap:4px;
+  background:var(--surface2);border-radius:24px;
+  padding:0 4px 0 12px;min-height:44px;
+  border:1px solid var(--border);
+  transition:border-color .2s;
+}
+.input-wrap:focus-within{border-color:rgba(10,132,255,.4);}
+#msgInput{
+  flex:1;background:none;border:none;outline:none;
+  color:var(--text);font-size:14.5px;font-family:'Inter',sans-serif;
+  padding:10px 0;resize:none;max-height:100px;scrollbar-width:none;line-height:1.4;
+}
+#msgInput::placeholder{color:var(--text3);}
+.bar-icon-btn{
+  width:34px;height:34px;border-radius:50%;background:none;border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:19px;color:var(--text2);flex-shrink:0;transition:all .15s;
+}
+.bar-icon-btn:active{transform:scale(.88);}
+/* task list button highlight */
+.bar-icon-btn.task-active{background:rgba(255,55,95,.15);color:var(--rose);}
+.send-btn{
+  width:44px;height:44px;border-radius:50%;background:var(--accent);border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;color:#fff;
+  box-shadow:0 2px 14px rgba(10,132,255,.4);
+  transform:scale(0);opacity:0;transition:all .15s;
+}
+.send-btn.visible{transform:scale(1);opacity:1;}
+.heart-btn{
+  width:44px;height:44px;border-radius:50%;background:none;border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;transition:transform .2s;
+}
+.heart-btn:active{transform:scale(1.35);}
+
+/* ── TASK PANEL (slide-up) ── */
+.task-panel-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.task-panel-overlay.open{opacity:1;pointer-events:all;}
+.task-panel{
+  position:absolute;bottom:0;left:0;right:0;
+  max-width:430px;margin:0 auto;
+  background:var(--surface);border-radius:24px 24px 0 0;
+  border:1px solid var(--border);
+  padding:0 0 24px;
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  max-height:70vh;display:flex;flex-direction:column;
+}
+.task-panel-overlay.open .task-panel{transform:translateY(0);}
+.tp-handle{width:36px;height:4px;border-radius:2px;background:var(--border);margin:12px auto 0;}
+.tp-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px;}
+.tp-title{font-size:16px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px;}
+.tp-close{width:28px;height:28px;border-radius:50%;background:var(--surface2);border:none;cursor:pointer;color:var(--text2);font-size:16px;display:flex;align-items:center;justify-content:center;}
+.tp-add-row{display:flex;gap:8px;padding:0 18px 10px;}
+.tp-input{
+  flex:1;background:var(--surface2);border:1px solid var(--border);
+  border-radius:14px;padding:9px 13px;color:var(--text);
+  font-size:14px;font-family:'Inter',sans-serif;outline:none;
+}
+.tp-input:focus{border-color:var(--accent);}
+.tp-input::placeholder{color:var(--text3);}
+.tp-add-btn{
+  background:var(--accent);border:none;border-radius:14px;
+  padding:9px 16px;cursor:pointer;color:#fff;
+  font-family:'Inter',sans-serif;font-size:13px;font-weight:700;
+  white-space:nowrap;transition:transform .15s;
+}
+.tp-add-btn:active{transform:scale(.94);}
+.tp-list{overflow-y:auto;padding:0 18px;flex:1;scrollbar-width:thin;scrollbar-color:var(--border) transparent;display:flex;flex-direction:column;gap:6px;}
+.tp-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:14px;padding:10px 13px;
+  animation:slideIn .25s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:none;}}
+.tp-check{
+  width:22px;height:22px;border-radius:50%;
+  border:2px solid var(--rose);background:none;
+  cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.tp-check.done{background:var(--rose);border-color:var(--rose);}
+.tp-check.done::after{content:'✓';color:#fff;font-size:11px;font-weight:700;}
+.tp-text{flex:1;font-size:13.5px;font-weight:500;transition:all .2s;}
+.tp-text.done{text-decoration:line-through;color:var(--text3);}
+.tp-empty{text-align:center;padding:24px 0;color:var(--text3);font-size:13.5px;}
+.tp-send-btn{
+  margin:10px 18px 0;
+  background:linear-gradient(135deg,var(--rose),#c0305a);
+  border:none;border-radius:14px;padding:11px;
+  color:#fff;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:transform .15s;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.tp-send-btn:active{transform:scale(.96);}
+.tp-send-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* ── REACT PICKER ── */
+.react-popup{
+  position:fixed;background:var(--surface);border:1px solid var(--border);
+  border-radius:40px;padding:9px 13px;display:flex;gap:10px;
+  z-index:300;box-shadow:0 10px 40px rgba(0,0,0,.7);
+}
+.react-opt{font-size:26px;cursor:pointer;transition:transform .15s;}
+.react-opt:active{transform:scale(1.4);}
+
+/* ── STORY VIEWER ── */
+.story-viewer{position:fixed;inset:0;z-index:400;background:#000;display:flex;flex-direction:column;max-width:430px;margin:0 auto;}
+.sv-progress{display:flex;gap:3px;padding:12px 14px 0;}
+.sv-seg{flex:1;height:2.5px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden;}
+.sv-fill{height:100%;background:#fff;border-radius:2px;width:0;transition:width linear;}
+.sv-header{display:flex;align-items:center;gap:10px;padding:10px 14px;}
+.sv-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.sv-name{font-size:13px;font-weight:700;}
+.sv-time{font-size:11px;color:rgba(255,255,255,.55);}
+.sv-close{margin-left:auto;background:none;border:none;color:#fff;font-size:26px;cursor:pointer;}
+.sv-content{flex:1;display:flex;align-items:center;justify-content:center;}
+.sv-emoji{font-size:80px;animation:sPop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes sPop{from{transform:scale(0);}to{transform:scale(1);}}
+.sv-caption{text-align:center;font-size:18px;font-weight:700;padding:0 24px;margin-top:12px;}
+.sv-reply{display:flex;gap:10px;padding:12px 14px 24px;}
+.sv-reply-input{flex:1;background:none;border:1.5px solid rgba(255,255,255,.3);border-radius:24px;padding:10px 16px;color:#fff;font-size:14px;font-family:'Inter',sans-serif;outline:none;}
+.sv-heart{font-size:28px;cursor:pointer;}
+
+/* ── CONN BADGE ── */
+#connBadge{position:fixed;top:6px;right:8px;z-index:10000;font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(49,162,76,.2);color:#34c759;border:1px solid rgba(49,162,76,.3);}
+#connBadge.off{background:rgba(255,60,60,.15);color:#ff6b6b;border-color:rgba(255,60,60,.2);}
+
+/* ── LOCK ── */
+#lockScreen{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.93);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;backdrop-filter:blur(10px);}
+#lockScreen .lock-icon{font-size:54px;animation:lp 2s ease-in-out infinite;}
+@keyframes lp{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+#lockScreen p{font-size:15px;color:var(--text2);font-weight:600;}
+
+/* ── FLASH ── */
+#flashOverlay{position:fixed;inset:0;z-index:8000;pointer-events:none;opacity:0;transition:opacity .3s;background:#fff;}
+
+/* TOAST */
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(8px);background:rgba(28,28,30,.95);border:1px solid var(--border);color:var(--text);padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;z-index:600;opacity:0;transition:all .25s;white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<div id="connBadge" class="off">● OFFLINE</div>
+<div id="flashOverlay"></div>
+<div id="lockScreen"><div class="lock-icon">🔒</div><p id="lockMsg">Screen locked</p></div>
+
+<!-- TOP NAV -->
+<div class="top-nav">
+  <div class="av-wrap">
+    <div class="avatar" id="chatAvatar">🐻</div>
+    <div class="online-dot"></div>
+  </div>
+  <div class="name-block">
+    <div class="uname" id="chatName">sasanjana_bear</div>
+    <div class="status" id="chatStatus">Active now</div>
+  </div>
+  <div class="nav-actions">
+    <button class="icon-btn">📞</button>
+    <button class="icon-btn">📹</button>
+    <button class="icon-btn">ℹ️</button>
+  </div>
+</div>
+
+<!-- WHO PILL -->
+<div class="who-pill">
+  <button class="who-opt active" id="optHiru" onclick="switchUser('hiru')">🥰 Hiru</button>
+  <button class="who-opt" id="optSasan" onclick="switchUser('sasan')">🐻 Sasanjana</button>
+</div>
+
+<!-- CHAT -->
+<div class="chat-outer">
+  <div class="chat-area" id="chatArea">
+    <div class="empty-chat" id="emptyChat">
+      <div class="ec-emoji">💬</div>
+      <p>No messages yet<br>Start the conversation 💕</p>
+    </div>
+  </div>
+  <button class="scroll-btn" id="scrollBtn" onclick="scrollDown()">↓</button>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+  <div class="input-wrap">
+    <button class="bar-icon-btn" onclick="pickEmoji()">😊</button>
+    <textarea id="msgInput" placeholder="Message…" rows="1" oninput="onType(this)"></textarea>
+    <button class="bar-icon-btn" id="taskToggleBtn" onclick="openTaskPanel()" title="Task List">📋</button>
+    <button class="bar-icon-btn" onclick="sendVoice()">🎤</button>
+    <button class="bar-icon-btn" onclick="sendImage()">🖼️</button>
+  </div>
+  <button class="send-btn" id="sendBtn" onclick="sendMsg()">▶</button>
+  <button class="heart-btn" id="heartBtn" onclick="sendHeart()">❤️</button>
+</div>
+
+<!-- TASK PANEL (slide-up) -->
+<div class="task-panel-overlay" id="taskOverlay" onclick="closeTaskPanel(event)">
+  <div class="task-panel" id="taskPanel">
+    <div class="tp-handle"></div>
+    <div class="tp-head">
+      <div class="tp-title">📋 <span>Task List</span></div>
+      <button class="tp-close" onclick="closeTaskPanel()">✕</button>
+    </div>
+    <!-- Add row: only shown for sender -->
+    <div class="tp-add-row" id="tpAddRow">
+      <input class="tp-input" id="taskInput" placeholder="Add a sweet task… 💕" onkeydown="if(event.key==='Enter')addTask()">
+      <button class="tp-add-btn" onclick="addTask()">+ Add</button>
+    </div>
+    <div class="tp-list" id="taskList">
+      <div class="tp-empty">No tasks yet — add one above! 🍬</div>
+    </div>
+    <!-- Send to chat button -->
+    <button class="tp-send-btn" id="tpSendBtn" onclick="sendTasksToChat()">📤 Send Task List to Chat</button>
+  </div>
+</div>
+
+<!-- REACT PICKER -->
+<div class="react-popup" id="reactPopup" style="display:none">
+  <span class="react-opt" onclick="addReact('❤️')">❤️</span>
+  <span class="react-opt" onclick="addReact('😂')">😂</span>
+  <span class="react-opt" onclick="addReact('😮')">😮</span>
+  <span class="react-opt" onclick="addReact('😍')">😍</span>
+  <span class="react-opt" onclick="addReact('🔥')">🔥</span>
+  <span class="react-opt" onclick="addReact('🥺')">🥺</span>
+</div>
+
+<!-- STORY VIEWER -->
+<div class="story-viewer" id="storyViewer" style="display:none">
+  <div class="sv-progress"><div class="sv-seg"><div class="sv-fill" id="svFill"></div></div></div>
+  <div class="sv-header">
+    <div class="sv-av" id="svAv">🐻</div>
+    <div><div class="sv-name" id="svName"></div><div class="sv-time">just now</div></div>
+    <button class="sv-close" onclick="closeStory()">✕</button>
+  </div>
+  <div class="sv-content">
+    <div style="text-align:center">
+      <div class="sv-emoji" id="svEmoji"></div>
+      <div class="sv-caption" id="svCaption"></div>
+    </div>
+  </div>
+  <div class="sv-reply">
+    <input class="sv-reply-input" placeholder="Send message…">
+    <span class="sv-heart">❤️</span>
+  </div>
+</div>
+
+<script>
+// ── PROTECTION ──
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('copy',e=>e.preventDefault());
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;e.preventDefault();});
+document.addEventListener('keydown',e=>{const b=(e.ctrlKey||e.metaKey)&&['c','x','s','a','p','u'].includes(e.key.toLowerCase());if(b)e.preventDefault();});
+
+// ── SOUND ──
+const AC=window.AudioContext||window.webkitAudioContext;let ac;
+function gAC(){if(!ac)ac=new AC();return ac;}
+function tone(f,d=.08,t='sine',v=.14){try{const c=gAC(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d);}catch(e){}}
+function sndSend(){tone(880,.055,'sine',.13);setTimeout(()=>tone(1100,.055,'sine',.1),55);}
+function sndRecv(){tone(660,.07,'sine',.1);setTimeout(()=>tone(880,.07,'sine',.08),75);}
+function sndHeart(){tone(523,.1,'sine',.16);setTimeout(()=>tone(659,.1,'sine',.13),90);setTimeout(()=>tone(784,.14,'sine',.11),180);}
+function sndTask(){tone(784,.06,'sine',.12);setTimeout(()=>tone(1047,.09,'sine',.1),65);}
+function sndNotif(){tone(880,.04,'sine',.1);setTimeout(()=>tone(1320,.06,'sine',.08),70);}
+
+// ── STATE ──
+const USERS={
+  hiru:{name:'hiru_cutiepie',emoji:'🥰'},
+  sasan:{name:'sasanjana_bear',emoji:'🐻'}
+};
+let currentUser='hiru';
+let msgs=[];
+let tasks=[];
+let msgC=1,taskC=1;
+let reactTarget=null,storyTimer=null,typingEl=null;
+
+// ── BROADCAST ──
+const ch=new BroadcastChannel('couple_chat_v1');
+let adminAlive=false,pingTimer;
+
+setInterval(()=>ch.postMessage({type:'MESSENGER_PING'}),2500);
+
+ch.onmessage=(e)=>{
+  const d=e.data;
+  if(d.type==='ADMIN_PONG'||d.type==='ADMIN_PING'){
+    adminAlive=true;
+    const b=document.getElementById('connBadge');
+    b.textContent='● LIVE';b.classList.remove('off');
+    if(d.type==='ADMIN_PING')ch.postMessage({type:'MESSENGER_PONG',state:getState()});
+    return;
+  }
+  switch(d.type){
+    case 'CMD_SEND_MSG':   recvMsg(d.from,d.msgType||'text',d.text,d.imageEmoji,d.duration);break;
+    case 'CMD_TYPING':     showTypingInd(d.from);break;
+    case 'CMD_STOP_TYPING':stopTypingInd();break;
+    case 'CMD_CLEAR_CHAT': msgs=[];renderChat();sndNotif();break;
+    case 'CMD_ADD_TASK':   tasks.push({id:taskC++,text:d.text,done:false});renderTasks();sndTask();break;
+    case 'CMD_CLEAR_TASKS':tasks=[];renderTasks();break;
+    case 'CMD_TOGGLE_TASK':{const t=tasks.find(t=>t.id===d.id);if(t){t.done=!t.done;renderTasks();if(t.done)sndHeart();}}break;
+    case 'CMD_SET_STATUS': document.getElementById('chatStatus').textContent=d.text;break;
+    case 'CMD_SWITCH_USER':switchUser(d.user);break;
+    case 'CMD_ANIME_SPEAK':showToast(d.text);break;
+    case 'CMD_FLASH':      flashScreen();break;
+    case 'CMD_LOCK':       lockScreen(d.msg||'Screen locked 🔒');break;
+    case 'CMD_UNLOCK':     unlockScreen();break;
+    case 'CMD_ADD_STORY':
+      viewStory({av:d.av||'🌸',name:d.name||'story',emoji:d.emoji||'✨',caption:d.caption||''});break;
+  }
+  setTimeout(()=>ch.postMessage({type:'MESSENGER_STATE',state:getState()}),80);
+};
+
+function getState(){return{msgs:msgs.slice(-20),tasks,currentUser,status:document.getElementById('chatStatus').textContent};}
+
+// ── RECEIVE MSG ──
+function recvMsg(from,type,text,imgEmoji,dur){
+  const time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  stopTypingInd();
+  if(type==='text'){const eo=/^[\p{Emoji}\s]+$/u.test(text||'')&&(text||'').length<=6;msgs.push({id:msgC++,from,type:eo?'emoji':'text',text,time,reactions:[]});}
+  else if(type==='voice') msgs.push({id:msgC++,from,type:'voice',duration:dur||'0:05',time,reactions:[]});
+  else if(type==='image') msgs.push({id:msgC++,from,type:'image',imageEmoji:imgEmoji||'📸',caption:text||'',time,reactions:[]});
+  else if(type==='emoji') msgs.push({id:msgC++,from,type:'emoji',text,time,reactions:[]});
+  else if(type==='tasks') msgs.push({id:msgC++,from,type:'tasks',tasks:text,time,reactions:[]});
+  renderChat();
+  if(from!==currentUser)sndRecv();else sndSend();
+}
+
+// ── RENDER CHAT ──
+function renderChat(){
+  const area=document.getElementById('chatArea');
+  const ec=document.getElementById('emptyChat');
+  if(!msgs.length){area.innerHTML='';area.appendChild(ec);ec.style.display='flex';return;}
+  ec.style.display='none';
+  area.innerHTML='';
+  const sep=document.createElement('div');sep.className='date-sep';sep.textContent='Today';area.appendChild(sep);
+  msgs.forEach((m,idx)=>{
+    const isMe=m.from===currentUser;
+    const showAv=!isMe&&(idx===msgs.length-1||msgs[idx+1]?.from!==m.from);
+    const row=document.createElement('div');row.className=`msg-row ${isMe?'me':'them'}`;
+    const avH=!isMe?`<div class="msg-av ${showAv?'':'hidden'}">${USERS[m.from]?.emoji||'👤'}</div>`:'';
+    let bH='';
+    if(m.type==='text') bH=`<div class="bubble" oncontextmenu="openReact(event,${m.id})">${(m.text||'').replace(/\n/g,'<br>')}</div>`;
+    else if(m.type==='emoji') bH=`<div class="bubble emoji-only">${m.text}</div>`;
+    else if(m.type==='voice') bH=`<div class="bubble voice-bubble"><button class="play-btn" onclick="tone(440,.12)">▶</button><div class="waveform">${Array.from({length:18},(_,i)=>`<div class="wave-bar" style="height:${5+Math.random()*12}px;animation-delay:${i*.06}s"></div>`).join('')}</div><span class="voice-dur">${m.duration}</span></div>`;
+    else if(m.type==='image') bH=`<div class="img-bubble">${m.imageEmoji||'📸'}</div>${m.caption?`<div class="bubble" style="background:none;border:none;padding:2px 4px;font-size:12px;color:var(--text2)">${m.caption}</div>`:''}`;
+    else if(m.type==='tasks') bH=renderTaskBubble(m.tasks,isMe,m.id);
+    let rH='';
+    if(m.reactions&&m.reactions.length) rH='<div class="reaction-bar">'+m.reactions.map(r=>`<div class="reaction">${r.emoji}<span class="r-count">${r.count}</span></div>`).join('')+'</div>';
+    row.innerHTML=`${avH}<div class="bubble-wrap">${bH}${rH}<div class="time-label">${m.time}</div></div>`;
+    area.appendChild(row);
+  });
+  // seen
+  const my=msgs.filter(m=>m.from===currentUser);
+  if(my.length){const s=document.createElement('div');s.className='seen-indicator';s.innerHTML=`<div class="seen-av">${USERS[currentUser==='hiru'?'sasan':'hiru'].emoji}</div> Seen`;area.appendChild(s);}
+  scrollDown(true);
+}
+
+function renderTaskBubble(taskArr,isMe,msgId){
+  if(!taskArr||!taskArr.length) return `<div class="task-bubble-msg ${isMe?'me':'them'}"><div class="tbm-head">📋 Task List</div><div style="font-size:12px;color:var(--text3);padding:4px 0;">Empty list</div></div>`;
+  const items=taskArr.map((t,i)=>`
+    <div class="tbm-item">
+      <div class="tbm-check ${t.done?'done':''}" onclick="toggleBubbleTask(${msgId},${i})"></div>
+      <span class="tbm-text ${t.done?'done':''}">${t.text}</span>
+    </div>`).join('');
+  const done=taskArr.filter(t=>t.done).length;
+  return `<div class="task-bubble-msg ${isMe?'me':'them'}">
+    <div class="tbm-head">📋 Task List</div>
+    ${items}
+    <div class="tbm-footer">${done}/${taskArr.length} done</div>
+  </div>`;
+}
+
+function toggleBubbleTask(msgId,idx){
+  const m=msgs.find(m=>m.id===msgId);
+  if(!m||!m.tasks) return;
+  m.tasks[idx].done=!m.tasks[idx].done;
+  renderChat();
+  if(m.tasks[idx].done)sndHeart();
+  ch.postMessage({type:'MESSENGER_STATE',state:getState()});
+}
+
+// ── TYPING ──
+function showTypingInd(from){
+  stopTypingInd();
+  const area=document.getElementById('chatArea');
+  typingEl=document.createElement('div');typingEl.className='typing-row';
+  typingEl.innerHTML=`<div class="typing-av">${USERS[from]?.emoji||'👤'}</div><div class="typing-bubble"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  area.appendChild(typingEl);scrollDown();
+}
+function stopTypingInd(){if(typingEl){typingEl.remove();typingEl=null;}}
+
+// ── SEND ──
+function sendMsg(){
+  const inp=document.getElementById('msgInput');
+  const txt=inp.value.trim();if(!txt)return;
+  recvMsg(currentUser,'text',txt);
+  inp.value='';inp.style.height='auto';toggleSend(false);
+  ch.postMessage({type:'MESSENGER_MSG_SENT',from:currentUser,text:txt,state:getState()});
+}
+function sendHeart(){
+  recvMsg(currentUser,'emoji','❤️');sndHeart();
+  const b=document.getElementById('heartBtn');b.style.transform='scale(1.5)';setTimeout(()=>b.style.transform='',200);
+  ch.postMessage({type:'MESSENGER_MSG_SENT',from:currentUser,text:'❤️',state:getState()});
+}
+function sendVoice(){
+  recvMsg(currentUser,'voice',null,null,`0:0${Math.floor(Math.random()*9)+1}`);
+  ch.postMessage({type:'MESSENGER_MSG_SENT',state:getState()});
+}
+function sendImage(){
+  const e=['📸','🌅','🌸','🎂','🐾','🌺','🍦','🎉'];
+  recvMsg(currentUser,'image',null,e[Math.floor(Math.random()*e.length)]);
+  ch.postMessage({type:'MESSENGER_MSG_SENT',state:getState()});
+}
+
+// ── TASK PANEL ──
+function openTaskPanel(){
+  document.getElementById('taskOverlay').classList.add('open');
+  document.getElementById('taskToggleBtn').classList.add('task-active');
+  renderTasks();
+}
+function closeTaskPanel(e){
+  if(e&&e.target!==document.getElementById('taskOverlay'))return;
+  document.getElementById('taskOverlay').classList.remove('open');
+  document.getElementById('taskToggleBtn').classList.remove('task-active');
+}
+function addTask(){
+  const inp=document.getElementById('taskInput');
+  const text=inp.value.trim();if(!text)return;
+  tasks.push({id:taskC++,text,done:false});
+  inp.value='';renderTasks();sndTask();
+  ch.postMessage({type:'MESSENGER_TASK_ADDED',text,state:getState()});
+}
+function renderTasks(){
+  const list=document.getElementById('taskList');
+  if(!tasks.length){list.innerHTML='<div class="tp-empty">No tasks yet — add one above! 🍬</div>';return;}
+  list.innerHTML=tasks.map(t=>`
+    <div class="tp-item">
+      <div class="tp-check ${t.done?'done':''}" onclick="toggleTask(${t.id})"></div>
+      <span class="tp-text ${t.done?'done':''}">${t.text}</span>
+    </div>`).join('');
+  // update send btn
+  document.getElementById('tpSendBtn').disabled=tasks.length===0;
+}
+function toggleTask(id){
+  const t=tasks.find(t=>t.id===id);if(!t)return;
+  t.done=!t.done;renderTasks();
+  if(t.done)sndHeart();
+  ch.postMessage({type:'MESSENGER_TASK_TOGGLE',id,state:getState()});
+}
+function sendTasksToChat(){
+  if(!tasks.length)return;
+  // send tasks as a special bubble in chat
+  const snap=tasks.map(t=>({...t}));
+  recvMsg(currentUser,'tasks',snap);
+  closeTaskPanel();
+  ch.postMessage({type:'MESSENGER_MSG_SENT',from:currentUser,msgType:'tasks',state:getState()});
+  showToast('📋 Task list sent!');
+}
+
+// ── UTILS ──
+function switchUser(u){
+  currentUser=u;
+  const other=u==='hiru'?'sasan':'hiru';
+  document.getElementById('optHiru').classList.toggle('active',u==='hiru');
+  document.getElementById('optSasan').classList.toggle('active',u==='sasan');
+  document.getElementById('chatAvatar').textContent=USERS[other].emoji;
+  document.getElementById('chatName').textContent=USERS[other].name;
+  renderChat();
+}
+function onType(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px';toggleSend(el.value.trim().length>0);}
+function toggleSend(s){document.getElementById('sendBtn').classList.toggle('visible',s);document.getElementById('heartBtn').style.display=s?'none':'flex';}
+document.getElementById('msgInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}});
+document.getElementById('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask();});
+function scrollDown(i){const a=document.getElementById('chatArea');a.scrollTo({top:a.scrollHeight,behavior:i?'instant':'smooth'});}
+document.getElementById('chatArea').addEventListener('scroll',function(){document.getElementById('scrollBtn').classList.toggle('show',this.scrollHeight-this.scrollTop-this.clientHeight>80);});
+function pickEmoji(){const e=['🥰','🐻','💕','❤️','😂','🌸','✨','🔥','😭','🤗','🍬','🫂'];const inp=document.getElementById('msgInput');inp.value+=e[Math.floor(Math.random()*e.length)];onType(inp);inp.focus();}
+function openReact(e,id){e.preventDefault();reactTarget=id;const p=document.getElementById('reactPopup');p.style.display='flex';p.style.left=Math.min(e.clientX-80,window.innerWidth-260)+'px';p.style.top=Math.max(e.clientY-65,60)+'px';setTimeout(()=>document.addEventListener('click',()=>{p.style.display='none';},{once:true}),50);}
+function addReact(emoji){const m=msgs.find(m=>m.id===reactTarget);if(!m)return;const ex=m.reactions.find(r=>r.emoji===emoji);if(ex)ex.count++;else m.reactions.push({emoji,count:1});document.getElementById('reactPopup').style.display='none';renderChat();tone(660,.08);}
+function flashScreen(){const o=document.getElementById('flashOverlay');o.style.opacity='.18';setTimeout(()=>o.style.opacity='0',350);sndNotif();}
+function lockScreen(msg){document.getElementById('lockMsg').textContent=msg;document.getElementById('lockScreen').style.display='flex';}
+function unlockScreen(){document.getElementById('lockScreen').style.display='none';}
+function viewStory(s){document.getElementById('svAv').textContent=s.av;document.getElementById('svName').textContent=s.name;document.getElementById('svEmoji').textContent=s.emoji;document.getElementById('svCaption').textContent=s.caption;document.getElementById('storyViewer').style.display='flex';const f=document.getElementById('svFill');f.style.transition='none';f.style.width='0%';requestAnimationFrame(()=>{f.style.transition='width 5s linear';f.style.width='100%';});storyTimer=setTimeout(closeStory,5000);}
+function closeStory(){clearTimeout(storyTimer);document.getElementById('storyViewer').style.display='none';}
+let toastT;
+function showToast(msg){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);}t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';clearTimeout(toastT);toastT=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(8px)';},2200);}
+
+// Init
+renderChat();renderTasks();
+ch.postMessage({type:'MESSENGER_HELLO',state:getState()});
+</script>
+</body>
+</html>
